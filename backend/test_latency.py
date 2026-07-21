@@ -26,7 +26,7 @@ def plot_latencies(latencies, title, label):
         pass
 
 
-url1 = "http://127.0.0.1:8000/stock/AAPL" 
+url1 = "http://127.0.0.1:8000/stock/AAPL?q=" 
 url2 = "http://127.0.0.1:8000/news/AAPL" 
 num_requests = 50
 
@@ -37,7 +37,7 @@ print(f"Sending {num_requests} requests to {url1}...")
 
 for i in range(num_requests):
     start = time.time()
-    response = requests.get(url1)
+    response = requests.get(url1 + str(i)  )
     end = time.time()
     
     latency_ms = (end - start) * 1000
